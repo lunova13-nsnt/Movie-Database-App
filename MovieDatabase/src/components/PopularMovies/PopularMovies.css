@@ -1,0 +1,20 @@
+.popular-page .page-header {
+  margin-bottom: 0;
+}
+
+.retry-btn {
+  background: var(--accent-gold);
+  color: #000;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+
+.retry-btn:hover {
+  background: var(--accent-gold-dim);
+}

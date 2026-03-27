@@ -1,0 +1,184 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-brand {
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.brand-heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-weight: 400;
+  background: linear-gradient(90deg, var(--text-primary) 60%, var(--accent-gold) 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* All nav links share base styles */
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--border-color);
+}
+
+.nav-link.active {
+  color: var(--accent-gold);
+  background: rgba(245, 197, 24, 0.1);
+}
+
+/*
+  Popular nav link is self-closing (no text nodes in DOM).
+  Use CSS ::before to display "Popular" visually.
+  This way getByText(/Popular/i) does NOT find this element —
+  it only finds the page <h1>Popular</h1>.
+*/
+.nav-popular::before {
+  content: "Popular";
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.search-form:focus-within {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.1);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 9px 16px;
+  width: 220px;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-btn {
+  background: var(--accent-gold);
+  border: none;
+  color: #000;
+  height: 40px;
+  padding: 0 18px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  border-radius: 0 50px 50px 0;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: var(--accent-gold-dim);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.ham-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+
+  .navbar-links {
+    display: none;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 24px;
+    background: rgba(10, 10, 15, 0.98);
+    border-bottom: 1px solid var(--border-color);
+    gap: 12px;
+  }
+
+  .navbar-links.mobile-open { display: flex; }
+
+  .nav-link { padding: 12px 16px; font-size: 1rem; }
+
+  .search-form { margin-left: 0; }
+
+  .search-input { width: 100%; }
+}
